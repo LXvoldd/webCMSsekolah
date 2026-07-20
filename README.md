@@ -1,3 +1,8 @@
+Ini versi perbaikan dari file `README.md` kamu. Struktur kodenya sudah diperbaiki, tanda blok kode (```) yang rusak sudah dirapikan, tautan URL repository disesuaikan dengan akun GitHub kamu (`LXvoldd/webCMSsekolah`), dan format teksnya dibuat *clean* agar langsung rapi saat dirender di GitHub.
+
+Silakan langsung klik tombol **Copy** di pojok kanan atas blok kode di bawah ini:
+
+```markdown
 # 🏫 CMS Website Sekolah
 
 Sistem Manajemen Konten (CMS) untuk Website Sekolah yang dibangun dengan React, Supabase, dan Tailwind CSS. Mendukung manajemen berita, pendaftaran PPDB online, dan panel admin.
@@ -39,70 +44,86 @@ Sistem Manajemen Konten (CMS) untuk Website Sekolah yang dibangun dengan React, 
 ---
 
 ## 📁 Struktur Folder
+```text
 src/
 ├── pages/
-│ ├── Home.jsx
-│ ├── Berita.jsx
-│ ├── BeritaDetail.jsx
-│ ├── PPDBDaftar.jsx
-│ ├── PPDBCekStatus.jsx
-│ ├── AdminLogin.jsx
-│ ├── AdminDashboard.jsx
-│ ├── AdminPPDB.jsx
-│ └── AdminBerita.jsx
+│   ├── Home.jsx
+│   ├── Berita.jsx
+│   ├── BeritaDetail.jsx
+│   ├── PPDBDaftar.jsx
+│   ├── PPDBCekStatus.jsx
+│   ├── AdminLogin.jsx
+│   ├── AdminDashboard.jsx
+│   ├── AdminPPDB.jsx
+│   └── AdminBerita.jsx
 ├── components/
-│ ├── ui/
-│ │ ├── Button.jsx
-│ │ ├── Badge.jsx
-│ │ ├── Modal.jsx
-│ │ └── Input.jsx
-│ ├── layout/
-│ │ ├── Navbar.jsx
-│ │ ├── Footer.jsx
-│ │ └── AdminSidebar.jsx
-│ ├── public/
-│ │ ├── HeroSection.jsx
-│ │ ├── NewsCard.jsx
-│ │ └── PPDBBanner.jsx
-│ └── admin/
-│ ├── PPDBTable.jsx
-│ ├── ArticleEditor.jsx
-│ └── StatsCard.jsx
+│   ├── ui/
+│   │   ├── Button.jsx
+│   │   ├── Badge.jsx
+│   │   ├── Modal.jsx
+│   │   └── Input.jsx
+│   ├── layout/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   └── AdminSidebar.jsx
+│   ├── public/
+│   │   ├── HeroSection.jsx
+│   │   ├── NewsCard.jsx
+│   │   └── PPDBBanner.jsx
+│   └── admin/
+│       ├── PPDBTable.jsx
+│       ├── ArticleEditor.jsx
+│       └── StatsCard.jsx
 ├── services/
-│ ├── articleService.js
-│ ├── ppdbService.js
-│ ├── authService.js
-│ └── profileService.js
+│   ├── articleService.js
+│   ├── ppdbService.js
+│   ├── authService.js
+│   └── profileService.js
 ├── hooks/
-│ ├── useAuth.js
-│ └── usePPDB.js
+│   ├── useAuth.js
+│   └── usePPDB.js
 └── lib/
-├── supabaseClient.js
-└── utils.js
+    ├── supabaseClient.js
+    └── utils.js
+
+```
 
 ---
 
 ## 🚀 Cara Install
 
 ### 1. Clone Repository
-```bash
-git clone https://github.com/username/school-cms.git
-cd school-cms
-2. Install Dependencies
-bash
-npm install
-3. Setup Environment Variables
-Buat file .env di root project:
 
-env
+```bash
+git clone https://github.com/LXvoldd/webCMSsekolah.git
+cd webCMSsekolah
+
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+
+```
+
+### 3. Setup Environment Variables
+
+Buat file `.env` di root project:
+
+```env
 VITE_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-Dapatkan URL & Anon Key dari Supabase Dashboard → Settings → API
 
-4. Setup Database Supabase
+```
+
+*Dapatkan URL & Anon Key dari Supabase Dashboard → Settings → API*
+
+### 4. Setup Database Supabase
+
 Jalankan SQL berikut di SQL Editor Supabase:
 
-sql
+```sql
 -- Tabel school_profiles
 CREATE TABLE school_profiles (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -150,8 +171,12 @@ CREATE TABLE ppdb_documents (
   file_url TEXT,
   created_at TIMESTAMP DEFAULT NOW()
 );
-5. Setup RLS Policies
-sql
+
+```
+
+### 5. Setup RLS Policies
+
+```sql
 -- Enable RLS
 ALTER TABLE school_profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE articles ENABLE ROW LEVEL SECURITY;
@@ -167,23 +192,30 @@ CREATE POLICY "Anyone read own PPDB" ON ppdb_applicants FOR SELECT USING (true);
 -- Admin policies
 CREATE POLICY "Admin manage articles" ON articles FOR ALL USING (auth.role() = 'authenticated');
 CREATE POLICY "Admin update PPDB" ON ppdb_applicants FOR UPDATE USING (auth.role() = 'authenticated');
-6. Setup Storage Bucket
-Buka Supabase Dashboard → Storage
 
-Buat bucket baru: ppdb-documents
+```
 
-Centang Public bucket
+### 6. Setup Storage Bucket
 
-7. Buat Admin User
+1. Buka Supabase Dashboard → Storage
+2. Buat bucket baru dengan nama: `ppdb-documents`
+3. Centang opsi **Public bucket**
+
+### 7. Buat Admin User
+
 Buka Supabase Dashboard → Authentication → Users → Add User:
 
-text
+```text
 Email: admin@sekolah.sch.id
 Password: Admin123!
-Centang ✅ Auto Confirm User
 
-8. Insert Data Dummy
-sql
+```
+
+*Pastikan centang ✅ **Auto Confirm User***
+
+### 8. Insert Data Dummy
+
+```sql
 INSERT INTO school_profiles (name, tagline, address, phone, email)
 VALUES ('SekolahKu', 'Membangun Generasi Unggul', 'Jl. Pendidikan No. 123, Jakarta', '+62 123 4567 890', 'info@sekolahku.sch.id');
 
@@ -191,51 +223,85 @@ INSERT INTO articles (title, slug, content, category, status, published_at)
 VALUES 
   ('Selamat Datang Tahun Ajaran Baru', 'tahun-ajaran-baru', '<p>Selamat datang siswa baru!</p>', 'BERITA', 'PUBLISHED', NOW()),
   ('Juara Olimpiade Nasional', 'juara-olimpiade', '<p>Siswa berprestasi!</p>', 'PRESTASI', 'PUBLISHED', NOW());
-9. Jalankan Development Server
-bash
-npm run dev
-Akses di browser: http://localhost:5173
 
-🔑 Akses
-Public Pages
-Halaman	URL
-Home	/
-Berita	/berita
-Detail Berita	/berita/:slug
-PPDB Daftar	/ppdb-daftar
-Cek Status	/ppdb-cek-status
-Admin Pages
-Halaman	URL
-Login	/admin/login
-Dashboard	/admin/dashboard
-Kelola PPDB	/admin/ppdb
-Kelola Berita	/admin/berita
-Default Admin Account
-text
+```
+
+### 9. Jalankan Development Server
+
+```bash
+npm run dev
+
+```
+
+Akses di browser melalui: `http://localhost:5173`
+
+---
+
+## 🔑 Akses Halaman
+
+### **Public Pages**
+
+| Halaman | URL |
+| --- | --- |
+| Home | `/` |
+| Berita | `/berita` |
+| Detail Berita | `/berita/:slug` |
+| PPDB Daftar | `/ppdb-daftar` |
+| Cek Status | `/ppdb-cek-status` |
+
+### **Admin Pages**
+
+| Halaman | URL |
+| --- | --- |
+| Login | `/admin/login` |
+| Dashboard | `/admin/dashboard` |
+| Kelola PPDB | `/admin/ppdb` |
+| Kelola Berita | `/admin/berita` |
+
+### **Default Admin Account**
+
+```text
 Email: admin@sekolah.sch.id
 Password: Admin123!
-📦 Build Production
-bash
+
+```
+
+---
+
+## 📦 Build Production
+
+```bash
 npm run build
-Output di folder dist/, siap di-deploy ke Vercel, Netlify, atau hosting static lainnya.
 
-🤝 Kontribusi
-Fork repository
+```
 
-Buat branch fitur (git checkout -b fitur-baru)
+Output aplikasi akan berada di folder `dist/`, siap untuk di-deploy ke Vercel, Netlify, atau platform hosting static lainnya.
 
-Commit perubahan (git commit -m 'Menambah fitur baru')
+---
 
-Push ke branch (git push origin fitur-baru)
+## 🤝 Kontribusi
 
-Buat Pull Request
+1. Fork repository ini
+2. Buat branch fitur baru (`git checkout -b fitur-baru`)
+3. Commit perubahan kamu (`git commit -m 'Menambah fitur baru'`)
+4. Push ke branch tersebut (`git push origin fitur-baru`)
+5. Buat Pull Request baru
 
-📄 Lisensi
-MIT License - Lihat file LICENSE untuk detail.
+---
 
-📧 Kontak
-Untuk pertanyaan atau bantuan, hubungi:
+## 📄 Lisensi
 
-Email: developer@sekolah.sch.id
+MIT License - Lihat file `LICENSE` untuk detail lebih lanjut.
 
-Website: https://sekolahku.sch.id
+---
+
+## 📧 Kontak
+
+Untuk pertanyaan atau bantuan, silakan hubungi:
+
+* **Email:** developer@sekolah.sch.id
+* **Website:** [https://sekolahku.sch.id](https://sekolahku.sch.id)
+
+```
+
+```
