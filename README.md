@@ -40,7 +40,7 @@ Sistem Manajemen Konten (CMS) untuk Website Sekolah yang dibangun dengan React, 
 
 ## 📁 Struktur Folder
 src/
-├── pages/ # Halaman aplikasi (flat structure)
+├── pages/
 │ ├── Home.jsx
 │ ├── Berita.jsx
 │ ├── BeritaDetail.jsx
@@ -50,28 +50,35 @@ src/
 │ ├── AdminDashboard.jsx
 │ ├── AdminPPDB.jsx
 │ └── AdminBerita.jsx
-│
 ├── components/
-│ ├── ui/ # Button, Badge, Modal, Input
-│ ├── layout/ # Navbar, Footer, AdminSidebar
-│ ├── public/ # HeroSection, NewsCard, PPDBBanner
-│ └── admin/ # PPDBTable, ArticleEditor, StatsCard
-│
-├── services/ # API logic ke Supabase
+│ ├── ui/
+│ │ ├── Button.jsx
+│ │ ├── Badge.jsx
+│ │ ├── Modal.jsx
+│ │ └── Input.jsx
+│ ├── layout/
+│ │ ├── Navbar.jsx
+│ │ ├── Footer.jsx
+│ │ └── AdminSidebar.jsx
+│ ├── public/
+│ │ ├── HeroSection.jsx
+│ │ ├── NewsCard.jsx
+│ │ └── PPDBBanner.jsx
+│ └── admin/
+│ ├── PPDBTable.jsx
+│ ├── ArticleEditor.jsx
+│ └── StatsCard.jsx
+├── services/
 │ ├── articleService.js
 │ ├── ppdbService.js
 │ ├── authService.js
 │ └── profileService.js
-│
-├── hooks/ # Custom React hooks
+├── hooks/
 │ ├── useAuth.js
 │ └── usePPDB.js
-│
-└── lib/ # Konfigurasi & utilities
+└── lib/
 ├── supabaseClient.js
 └── utils.js
-
-text
 
 ---
 
