@@ -1,8 +1,4 @@
-Ini versi perbaikan dari file `README.md` kamu. Struktur kodenya sudah diperbaiki, tanda blok kode (```) yang rusak sudah dirapikan, tautan URL repository disesuaikan dengan akun GitHub kamu (`LXvoldd/webCMSsekolah`), dan format teksnya dibuat *clean* agar langsung rapi saat dirender di GitHub.
 
-Silakan langsung klik tombol **Copy** di pojok kanan atas blok kode di bawah ini:
-
-```markdown
 # 🏫 CMS Website Sekolah
 
 Sistem Manajemen Konten (CMS) untuk Website Sekolah yang dibangun dengan React, Supabase, dan Tailwind CSS. Mendukung manajemen berita, pendaftaran PPDB online, dan panel admin.
