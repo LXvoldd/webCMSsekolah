@@ -298,6 +298,3 @@ Untuk pertanyaan atau bantuan, silakan hubungi:
 * **Email:** developer@sekolah.sch.id
 * **Website:** [https://sekolahku.sch.id](https://sekolahku.sch.id)
 
-```
-
-```
