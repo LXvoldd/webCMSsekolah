@@ -6,15 +6,15 @@ export default function AdminSidebar() {
   const navigate = useNavigate();
 
   const menuItems = [
-    { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/admin/ppdb', label: 'Kelola PPDB', icon: Users },
-    { href: '/admin/berita', label: 'Kelola Berita', icon: Newspaper },
+    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/ppdb', label: 'Kelola PPDB', icon: Users },
+    { href: '/berita', label: 'Kelola Berita', icon: Newspaper },
   ];
 
   const handleLogout = async () => {
     try {
       await logoutAdmin();
-      navigate('/admin/login');
+      navigate('/login');
     } catch (error) {
       console.error('Logout failed:', error);
     }

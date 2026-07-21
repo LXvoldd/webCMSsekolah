@@ -1,5 +1,10 @@
 import { supabase } from '../lib/supabaseClient';
 
+// ==========================================
+// FETCH DATA
+// ==========================================
+
+// Ambil semua pendaftar (untuk admin)
 export async function getApplicants() {
   const { data, error } = await supabase
     .from('ppdb_applicants')
@@ -10,18 +15,49 @@ export async function getApplicants() {
   return data;
 }
 
+// Cari pendaftar berdasarkan nomor pendaftaran
 export async function getApplicantByRegistrationNumber(registrationNumber) {
   const { data, error } = await supabase
     .from('ppdb_applicants')
     .select('*, ppdb_documents(*)')
     .eq('registration_number', registrationNumber)
-    .single();
+    .maybeSingle(); // ✅ Gunakan maybeSingle agar tidak error jika tidak ditemukan
+
+  if (error) throw error;
+  return data; // Bisa null jika tidak ditemukan
+}
+
+// ✅ Cari pendaftar berdasarkan NISN (untuk antisipasi lupa nomor)
+export async function getApplicantByNISN(nisn) {
+  const { data, error } = await supabase
+    .from('ppdb_applicants')
+    .select('*, ppdb_documents(*)')
+    .eq('nisn', nisn)
+    .maybeSingle(); // ✅ Gunakan maybeSingle
+
+  if (error) throw error;
+  return data; // Bisa null jika tidak ditemukan
+}
+
+// ✅ Cari pendaftar berdasarkan email (alternatif lain)
+export async function getApplicantByEmail(email) {
+  const { data, error } = await supabase
+    .from('ppdb_applicants')
+    .select('*, ppdb_documents(*)')
+    .eq('email', email)
+    .maybeSingle();
 
   if (error) throw error;
   return data;
 }
 
+// ==========================================
+// PENDAFTARAN
+// ==========================================
+
+// Submit pendaftaran PPDB + upload dokumen
 export async function submitPPDB(applicantData, documentFiles) {
+  // 1. Insert data pendaftar
   const { data: applicant, error: appError } = await supabase
     .from('ppdb_applicants')
     .insert([{
@@ -33,6 +69,7 @@ export async function submitPPDB(applicantData, documentFiles) {
 
   if (appError) throw appError;
 
+  // 2. Upload dokumen jika ada
   if (documentFiles && documentFiles.length > 0) {
     for (const fileObj of documentFiles) {
       const filePath = `${applicant.id}/${Date.now()}_${fileObj.file.name}`;
@@ -58,6 +95,11 @@ export async function submitPPDB(applicantData, documentFiles) {
   return applicant;
 }
 
+// ==========================================
+// UPDATE STATUS (ADMIN)
+// ==========================================
+
+// Update status pendaftar (VERIFIED / REJECTED)
 export async function updateApplicantStatus(id, status) {
   const { data, error } = await supabase
     .from('ppdb_applicants')

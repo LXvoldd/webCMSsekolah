@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; 
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import Button from '../components/ui/Button';
 import Badge from '../components/ui/Badge';
-import { getApplicantByRegistrationNumber } from '../services/ppdbService';
-import { getStatusBadge, getGenderLabel, getTrackLabel } from '../lib/utils';
+import { getApplicantByRegistrationNumber, getApplicantByNISN } from '../services/ppdbService';
+import { getGenderLabel, getTrackLabel } from '../lib/utils';
 import { Search } from 'lucide-react';
 
 export default function PPDBCekStatus() {
-  const [registrationNumber, setRegistrationNumber] = useState('');
+  const [searchType, setSearchType] = useState('registration');
+  const [searchValue, setSearchValue] = useState('');
   const [applicant, setApplicant] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -17,8 +17,8 @@ export default function PPDBCekStatus() {
   const handleCheck = async (e) => {
     e.preventDefault();
     
-    if (!registrationNumber.trim()) {
-      setError('Masukkan nomor pendaftaran');
+    if (!searchValue.trim()) {
+      setError('Masukkan nomor pendaftaran atau NISN');
       return;
     }
 
@@ -26,10 +26,21 @@ export default function PPDBCekStatus() {
     setError(null);
 
     try {
-      const data = await getApplicantByRegistrationNumber(registrationNumber);
-      setApplicant(data);
+      let data;
+      if (searchType === 'registration') {
+        data = await getApplicantByRegistrationNumber(searchValue);
+      } else {
+        data = await getApplicantByNISN(searchValue);
+      }
+      
+      if (!data) {
+        setError('Data tidak ditemukan. Periksa kembali input Anda.');
+        setApplicant(null);
+      } else {
+        setApplicant(data);
+      }
     } catch (err) {
-      setError('Nomor pendaftaran tidak ditemukan');
+      setError('Terjadi kesalahan. Silakan coba lagi.');
       setApplicant(null);
     } finally {
       setLoading(false);
@@ -42,21 +53,64 @@ export default function PPDBCekStatus() {
       
       <main className="container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
-          <h1 className="text-3xl font-bold mb-8">Cek Status Pendaftaran</h1>
+          <h1 className="text-3xl font-bold mb-4">Cek Status Pendaftaran</h1>
           
-          {/* Search Form */}
+          {/* Info jika lupa nomor */}
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+            <p className="text-yellow-800 text-sm">
+              💡 <strong>Lupa nomor pendaftaran?</strong> Gunakan NISN untuk mencari data pendaftaran Anda.
+            </p>
+          </div>
+          
           <div className="bg-white rounded-lg shadow-md p-8 mb-8">
+            {/* Pilihan tipe pencarian */}
+            <div className="flex gap-4 mb-4">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="radio"
+                  checked={searchType === 'registration'}
+                  onChange={() => {
+                    setSearchType('registration');
+                    setSearchValue('');
+                    setApplicant(null);
+                    setError(null);
+                  }}
+                  className="text-blue-600"
+                />
+                <span className="text-sm">Nomor Pendaftaran</span>
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="radio"
+                  checked={searchType === 'nisn'}
+                  onChange={() => {
+                    setSearchType('nisn');
+                    setSearchValue('');
+                    setApplicant(null);
+                    setError(null);
+                  }}
+                  className="text-blue-600"
+                />
+                <span className="text-sm">NISN</span>
+              </label>
+            </div>
+
             <form onSubmit={handleCheck}>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Nomor Pendaftaran
+                {searchType === 'registration' ? 'Nomor Pendaftaran' : 'NISN (10 digit)'}
               </label>
               <div className="flex gap-2">
                 <input
                   type="text"
-                  value={registrationNumber}
-                  onChange={(e) => setRegistrationNumber(e.target.value)}
-                  placeholder="Masukkan nomor pendaftaran"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                  placeholder={
+                    searchType === 'registration' 
+                      ? 'Masukkan nomor pendaftaran (contoh: PPDB123456...)' 
+                      : 'Masukkan NISN (10 digit)'
+                  }
                   className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  maxLength={searchType === 'nisn' ? 10 : undefined}
                 />
                 <Button type="submit" disabled={loading}>
                   <Search size={20} className="mr-2" />
@@ -66,13 +120,12 @@ export default function PPDBCekStatus() {
             </form>
             
             {error && (
-              <div className="mt-4 p-4 bg-red-50 text-red-600 rounded-lg">
+              <div className="mt-4 p-4 bg-red-50 text-red-600 rounded-lg text-sm">
                 {error}
               </div>
             )}
           </div>
 
-          {/* Result */}
           {applicant && (
             <div className="bg-white rounded-lg shadow-md p-8">
               <div className="flex items-center justify-between mb-6">
@@ -82,12 +135,20 @@ export default function PPDBCekStatus() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
+                  <label className="block text-sm text-gray-600">Nomor Pendaftaran</label>
+                  <p className="font-semibold text-blue-600 text-lg">{applicant.registration_number}</p>
+                </div>
+                <div>
                   <label className="block text-sm text-gray-600">Nama Lengkap</label>
                   <p className="font-semibold">{applicant.full_name}</p>
                 </div>
                 <div>
                   <label className="block text-sm text-gray-600">NISN</label>
                   <p className="font-semibold">{applicant.nisn}</p>
+                </div>
+                <div>
+                  <label className="block text-sm text-gray-600">Email</label>
+                  <p className="font-semibold">{applicant.email || '-'}</p>
                 </div>
                 <div>
                   <label className="block text-sm text-gray-600">Jenis Kelamin</label>
@@ -107,15 +168,17 @@ export default function PPDBCekStatus() {
                 </div>
               </div>
 
-              {/* Documents */}
               {applicant.ppdb_documents && applicant.ppdb_documents.length > 0 && (
-                <div className="mt-8">
+                <div className="mt-8 pt-6 border-t">
                   <h3 className="font-semibold mb-4">Dokumen Terupload</h3>
                   <div className="space-y-2">
                     {applicant.ppdb_documents.map((doc) => (
                       <div key={doc.id} className="flex items-center gap-2">
                         <span className="text-sm text-gray-600">
-                          {doc.document_type}:
+                          {doc.document_type === 'KK' && 'Kartu Keluarga'}
+                          {doc.document_type === 'IJAZAH' && 'Ijazah/SKL'}
+                          {doc.document_type === 'AKTA' && 'Akta Kelahiran'}
+                          :
                         </span>
                         <a
                           href={doc.file_url}

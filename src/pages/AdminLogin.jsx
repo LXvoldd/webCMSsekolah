@@ -5,7 +5,7 @@ import { loginAdmin } from '../services/authService';
 import { Lock } from 'lucide-react';
 
 export default function AdminLogin() {
-  const navigate = useNavigate(); // Ganti dari useRouter
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -18,7 +18,7 @@ export default function AdminLogin() {
 
     try {
       await loginAdmin(email, password);
-      navigate('/admin/dashboard'); // Ganti dari router.push
+      navigate('/dashboard'); // ✅ Redirect ke dashboard admin
     } catch (err) {
       setError('Email atau password salah');
     } finally {
@@ -34,9 +34,7 @@ export default function AdminLogin() {
             <Lock size={32} className="text-blue-600" />
           </div>
           <h1 className="text-2xl font-bold">Admin Login</h1>
-          <p className="text-gray-600 mt-2">
-            Masuk untuk mengelola konten
-          </p>
+          <p className="text-gray-600 mt-2">Masuk untuk mengelola konten</p>
         </div>
 
         <form onSubmit={handleSubmit}>
@@ -47,9 +45,7 @@ export default function AdminLogin() {
           )}
 
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Email
-            </label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
             <input
               type="email"
               required
@@ -61,9 +57,7 @@ export default function AdminLogin() {
           </div>
 
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Password
-            </label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
             <input
               type="password"
               required
@@ -78,6 +72,12 @@ export default function AdminLogin() {
             {loading ? 'Loading...' : 'Masuk'}
           </Button>
         </form>
+        
+        <div className="mt-6 text-center">
+          <a href="/" className="text-sm text-gray-500 hover:text-blue-600">
+            ← Kembali ke Website
+          </a>
+        </div>
       </div>
     </div>
   );

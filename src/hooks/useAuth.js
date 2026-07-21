@@ -1,11 +1,9 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { getSession } from '../services/authService';
 
 export function useAuth() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
 
   useEffect(() => {
     checkUser();
@@ -23,11 +21,5 @@ export function useAuth() {
     }
   }
 
-  const requireAuth = () => {
-    if (!loading && !user) {
-      navigate('/admin/login');
-    }
-  };
-
-  return { user, loading, requireAuth };
+  return { user, loading };
 }
