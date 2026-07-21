@@ -1,9 +1,9 @@
 {
   "framework": "vite",
-  "buildCommand": "npm run build:public",
-  "outputDirectory": "dist-public",
+  "buildCommand": "npm run build:admin",
+  "outputDirectory": "dist-admin",
   "installCommand": "npm install",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/admin.html" }
   ]
 }
