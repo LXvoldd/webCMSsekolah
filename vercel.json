@@ -1,7 +1,8 @@
 {
-  "buildCommand": "npm run build:index",
-  "outputDirectory": "dist-index",
   "framework": "vite",
+  "buildCommand": "npm run build:public",
+  "outputDirectory": "dist-public",
+  "installCommand": "npm install",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
