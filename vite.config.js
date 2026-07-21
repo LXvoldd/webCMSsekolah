@@ -12,6 +12,19 @@ export default defineConfig(({ command, mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      // Custom plugin untuk mengarahkan /admin/* ke admin.html di dev server
+      {
+        name: 'admin-fallback',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            // Jika URL dimulai dengan /admin dan bukan file statis (tidak ada ekstensi)
+            if (req.url.startsWith('/admin') && !req.url.match(/\.[a-zA-Z0-9]+$/)) {
+              req.url = '/admin.html';
+            }
+            next();
+          });
+        }
+      }
     ],
     build: {
       outDir: isAdmin ? 'dist-admin' : 'dist-public',

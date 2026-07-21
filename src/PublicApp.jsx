@@ -4,6 +4,11 @@ import Berita from './pages/Berita';
 import BeritaDetail from './pages/BeritaDetail';
 import PPDBDaftar from './pages/PPDBDaftar';
 import PPDBCekStatus from './pages/PPDBCekStatus';
+import Agenda from './pages/Agenda';
+import Fasilitas from './pages/Fasilitas';
+import Ekstrakurikuler from './pages/Ekstrakurikuler';
+import Galeri from './pages/Galeri';
+import Kontak from './pages/Kontak';
 
 function PublicApp() {
   return (
@@ -13,6 +18,13 @@ function PublicApp() {
       <Route path="/berita/:slug" element={<BeritaDetail />} />
       <Route path="/ppdb-daftar" element={<PPDBDaftar />} />
       <Route path="/ppdb-cek-status" element={<PPDBCekStatus />} />
+      <Route path="/agenda" element={<Agenda />} />
+      <Route path="/fasilitas" element={<Fasilitas />} />
+      <Route path="/ekstrakurikuler" element={<Ekstrakurikuler />} />
+      <Route path="/galeri" element={<Galeri />} />
+      <Route path="/kontak" element={<Kontak />} />
+      
+      {/* Fallback routes (case sensitivity fix) */}
       <Route path="/PPDBDaftar" element={<PPDBDaftar />} />
       <Route path="/PPDBCekStatus" element={<PPDBCekStatus />} />
       <Route path="/BeritaDetail" element={<BeritaDetail />} />

@@ -6,7 +6,7 @@ import AdminApp from './AdminApp.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/admin">
       <AdminApp />
     </BrowserRouter>
   </StrictMode>,

@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Newspaper, Users, LogOut } from 'lucide-react';
+import { LayoutDashboard, Newspaper, Users, CalendarDays, Building2, Trophy, Image as ImageIcon, MessageCircle, LogOut } from 'lucide-react';
 import { logoutAdmin } from '../../services/authService';
 
 export default function AdminSidebar() {
@@ -9,6 +9,11 @@ export default function AdminSidebar() {
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/ppdb', label: 'Kelola PPDB', icon: Users },
     { href: '/berita', label: 'Kelola Berita', icon: Newspaper },
+    { href: '/agenda', label: 'Kelola Agenda', icon: CalendarDays },
+    { href: '/fasilitas', label: 'Kelola Fasilitas', icon: Building2 },
+    { href: '/ekskul', label: 'Kelola Ekskul', icon: Trophy },
+    { href: '/galeri', label: 'Kelola Galeri', icon: ImageIcon },
+    { href: '/pesan', label: 'Pesan Masuk', icon: MessageCircle },
   ];
 
   const handleLogout = async () => {
