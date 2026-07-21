@@ -20,26 +20,20 @@ function AdminApp() {
   );
 }
 
-// Layout admin (sidebar + content)
 function AdminLayout({ children }) {
   return (
     <div className="flex min-h-screen bg-gray-100">
       <AdminSidebar />
-      <div className="flex-1">
-        {children}
-      </div>
+      <div className="flex-1 p-8">{children}</div>
     </div>
   );
 }
 
-// Proteksi route admin
 function ProtectedRoute({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    checkAuth();
-  }, []);
+  useEffect(() => { checkAuth(); }, []);
 
   async function checkAuth() {
     try {
@@ -52,18 +46,8 @@ function ProtectedRoute({ children }) {
     }
   }
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <Navigate to="/login" />;
-  }
-
+  if (loading) return <div className="flex items-center justify-center min-h-screen"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div></div>;
+  if (!user) return <Navigate to="/login" />;
   return children;
 }
 
