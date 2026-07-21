@@ -3,6 +3,6 @@
   "outputDirectory": "dist-admin",
   "framework": "vite",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/admin.html" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
